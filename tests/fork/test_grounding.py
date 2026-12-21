@@ -139,12 +139,12 @@ def test_watchdog_reset_cannot_turn_a_nonlive_reading_into_current_telemetry():
 
 def test_expired_measurements_do_not_reenter_from_assistant_memory_but_personal_history_remains():
     case=next(c for c in cases() if c.name=='stale_connection')
-    original=case.history+[{'role':'user','content':'My name is Sean.'},{'role':'assistant','content':'Good to see you, Sean.'}]
+    original=case.history+[{'role':'user','content':'My name is Alex.'},{'role':'assistant','content':'Good to see you, Alex.'}]
     stored=deepcopy(original)
     messages,warnings=compose_messages(case.summary(),case.prompt,original,AIConfig(max_tokens=256))
     assert original==stored and warnings
     assert not any('98 BPM' in m['content'] for m in messages)
-    assert any('Sean' in m['content'] for m in messages)
+    assert any('Alex' in m['content'] for m in messages)
     assert 'CURRENT SESSION —' in messages[-1]['content']
 
 

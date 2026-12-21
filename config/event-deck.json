@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 12,
+  "revision": 13,
   "session_start": [
     {
       "id": "opening",
@@ -1627,6 +1627,12 @@
       "eligibility": {
         "statuses": [
           "RUNNING"
+        ],
+        "not_missions": [
+          "rise_of_helix/h5_controlled_release"
+        ],
+        "not_flags": [
+          "h5_route"
         ]
       }
     },

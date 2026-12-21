@@ -76,7 +76,7 @@ def test_h1_briefing_reads_as_story_draft_and_all_five_missions_are_written(tmp_
     text = svc.mission_text(HID, H1)
     assert text['narrative_status'] == 'draft' and text['narrative_draft']
     state = next(c for c in svc.state()['campaigns'] if c['id'] == HID)
-    assert state['narrative_status'] == 'placeholder'
+    assert state['narrative_status'] == 'draft'
     assert [m['narrative_status'] for m in state['missions']] == ['draft'] * 5
 
 

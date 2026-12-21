@@ -57,8 +57,8 @@
       "executable": false
     },
     "CHANGELOG.md": {
-      "sha256": "89e6ad578018e44da9d7cc4a9111d4920d7e286445ffaa8ae3db5a3ba6c4dff8",
-      "bytes": 20254,
+      "sha256": "515e88aafee82f1b8d053468fbb4ae9b5a757d58d30fa7667b554cd2923916a1",
+      "bytes": 21356,
       "executable": false
     },
     "CONTRIBUTING.md": {
@@ -1037,7 +1037,7 @@
       "executable": false
     },
     "INSTALL.md": {
-      "sha256": "11be09cec1663b906896f343ae51df04219eae8f6c5be25d94b72436c558f7d8",
+      "sha256": "3a9e85d9ba8f540554680798d07b160a22a40b62e834b8a170924574d2187d2f",
       "bytes": 8163,
       "executable": false
     },
@@ -1072,8 +1072,8 @@
       "executable": false
     },
     "README.md": {
-      "sha256": "0ebe827849ff18267dae49780d10236dab05d0ff23d5055eb4500221110be01b",
-      "bytes": 5289,
+      "sha256": "b543769ebdc3f713b08d0a56e0a580e3f850fd008b95bb82862fe82dfc714ab8",
+      "bytes": 5374,
       "executable": false
     },
     "RELEASING.md": {
@@ -1357,8 +1357,8 @@
       "executable": false
     },
     "companion_ai/campaign.py": {
-      "sha256": "c1581448c79347353a675a9fd1ced6d0e2a46a3147390c04bf8069973e0efb07",
-      "bytes": 132186,
+      "sha256": "451f6bb463b0fe06f087a53edc1b220a4b6808288a8419ba0e0e5a507cab6c6a",
+      "bytes": 132332,
       "executable": false
     },
     "companion_ai/character_builder.py": {
@@ -1392,8 +1392,8 @@
       "executable": false
     },
     "companion_ai/event_deck.py": {
-      "sha256": "674b586545d2fdfece8c8d003ac13ecf820e5b6a373d361e4f9b591afe3b7e1f",
-      "bytes": 46913,
+      "sha256": "88b0732f6158b13fc6fc77df4a9255aeba5880f107480998d89b96b2ce76e169",
+      "bytes": 47810,
       "executable": false
     },
     "companion_ai/event_intelligence.py": {
@@ -1512,22 +1512,22 @@
       "executable": false
     },
     "config/campaigns/rise_of_helix/campaign.json": {
-      "sha256": "96def709cd5ad55803593dc5bafbd9a3f5095f3c848181715008e9aa6ce0c3db",
-      "bytes": 21723,
+      "sha256": "bf5c39b376d687dee9ca354e0bbc2df35f8a488a776481016ee35bbf2bb7cccd",
+      "bytes": 21817,
       "executable": false
     },
     "config/campaigns/rise_of_helix/narrative.json": {
-      "sha256": "b8c1dc30678b4c0e28c688ce1154dedabb88b686fab151a76012bcad056293c8",
-      "bytes": 26671,
+      "sha256": "cef6d8c392ac2bd73957447b1c29839cd297ead449ead271c2677a728606b7c1",
+      "bytes": 27116,
       "executable": false
     },
     "config/event-deck.json": {
-      "sha256": "0a80f90cbae493e33db110fa28c23669f5887a5983042a9ed20288e856e7fd72",
-      "bytes": 75512,
+      "sha256": "4cf717f33f1be2a74416463104d6fcebec8edacf2ebcc7ef57221620c6023be6",
+      "bytes": 75652,
       "executable": false
     },
     "docs/fork/f2-changes.json": {
-      "sha256": "4e07f53783a20d4d14dc1a7aaafab48d3d19e5714f6f0558562d903b9f7914af",
+      "sha256": "e83340b5aea2d65932a5569d98e8d001b75026f326e8f4cb8af6a96696851d0a",
       "bytes": 8035,
       "executable": false
     },
@@ -1592,12 +1592,12 @@
       "executable": false
     },
     "index.html": {
-      "sha256": "37c60d67e49cb62a996d41d7e9323e8819eda0c845a25730495a683bab58635a",
+      "sha256": "af11c7a40c6e16b262c60fc608e4387ee728318c76a648755404d8a181c8614a",
       "bytes": 159209,
       "executable": false
     },
     "install.sh": {
-      "sha256": "2b8d9c3c6a69339033559d740f1f99c8c029942caada7f7ff65e18f1f2cdfedb",
+      "sha256": "ad13c2a11d86aa53acb33232e2cadda122b2ee78e26ba10fd83f1748764c0f83",
       "bytes": 2847,
       "executable": true
     },
@@ -1797,7 +1797,7 @@
       "executable": false
     },
     "pyproject.toml": {
-      "sha256": "fd6f0b37a8f43d0631ee2bbd14ace7f51da48a0000ea32ec06e5d82c07d61716",
+      "sha256": "2eebdf3f8c71a69bf1c96b28133047bfe01f86a9a7f0e60fceda55aef1cbe118",
       "bytes": 565,
       "executable": false
     },
@@ -1807,7 +1807,7 @@
       "executable": false
     },
     "release-inputs.json": {
-      "sha256": "8b4b21e56ad3c6958ac8b6e866cd5effa3fa752b8f54668f8e5f21bf101acefc",
+      "sha256": "8950e3485c2dd32b240ec7def57621df603f586558f066ec09e52863a961924c",
       "bytes": 3091,
       "executable": false
     },
@@ -2792,7 +2792,7 @@
       "executable": false
     },
     "tests/ai/test_arrival_comparison.py": {
-      "sha256": "4427ebfd1bd7a71f2ba20269782cf1199094e7e390095c9d0e81e4d56d95b166",
+      "sha256": "6072af4538750d86f211da0b6e088168ba917994cf958ac5e7902191eaf3988a",
       "bytes": 39403,
       "executable": false
     },
@@ -2817,8 +2817,8 @@
       "executable": false
     },
     "tests/ai/test_campaign_chapter_intros.py": {
-      "sha256": "184b4d3f8f9bd96bb076e9dce713c293a68286fa43a7dbd77780f7fdaf796b9d",
-      "bytes": 4678,
+      "sha256": "eb16cdb32c11cbe0776c0ebd76322d34f132bb90bd1992ce6ff4b71a97475f36",
+      "bytes": 4672,
       "executable": false
     },
     "tests/ai/test_campaign_choice.py": {
@@ -2842,8 +2842,8 @@
       "executable": false
     },
     "tests/ai/test_campaign_helix_h1.py": {
-      "sha256": "6ecab2c8337424cbf2af494f891fc750b9bddc9b5210532127c50b913dd675e1",
-      "bytes": 4832,
+      "sha256": "6d9496398a5aafa9e0800efacb7c02fb43db813bae879bdb7de6a4686ab7f39c",
+      "bytes": 4826,
       "executable": false
     },
     "tests/ai/test_campaign_helix_h2.py": {
@@ -2872,8 +2872,8 @@
       "executable": false
     },
     "tests/ai/test_campaign_helix_shell.py": {
-      "sha256": "be33eb4da41ccf364c3934004e5ba68efb1aafedb425ec4d85076a92c0b7c18e",
-      "bytes": 14759,
+      "sha256": "56a8c2cfcc555befc267230186487817967591f6d4c06f75cf3d6bf456487853",
+      "bytes": 14743,
       "executable": false
     },
     "tests/ai/test_campaign_live_check.py": {
@@ -2932,7 +2932,7 @@
       "executable": false
     },
     "tests/ai/test_card_prompt.py": {
-      "sha256": "387b9308ad09d35e746a5723ab79b6d9ac8a17a75f7995b4cc839f9f768b9d58",
+      "sha256": "d7ef9a4e95739794a0562ab1570f67df4916cd654e2e78d30b61d151706cced0",
       "bytes": 26847,
       "executable": false
     },
@@ -3002,12 +3002,12 @@
       "executable": false
     },
     "tests/ai/test_event_deck_campaign_scope.py": {
-      "sha256": "0e6b6f2af72feeb9254145e1cc720777558b3f51fc26daebe8fcfe0825dd4355",
-      "bytes": 10207,
+      "sha256": "43dc2efd682ad9b44db49f0f9f7d15ed968486a3e716e83423859473f57bbe63",
+      "bytes": 11573,
       "executable": false
     },
     "tests/ai/test_event_deck_content.py": {
-      "sha256": "f20a8d7f5138d1cb3f23be54c363124b0c84529d99ce3de870367d1d00e9569d",
+      "sha256": "600dc87f29124376b085c328427197a121dab942b48016221651d2d835919757",
       "bytes": 26568,
       "executable": false
     },
@@ -3037,7 +3037,7 @@
       "executable": false
     },
     "tests/ai/test_f251.py": {
-      "sha256": "3a5c04f39bbc4ae4474d7a155b50c29c619016c4fcbe75b862cdff8ac45b1bf3",
+      "sha256": "da90ce6acebf2f8ff220c7a8ec5224a8bb76a159ae8f8d2a198756e5658882fa",
       "bytes": 13064,
       "executable": false
     },
@@ -3352,8 +3352,8 @@
       "executable": false
     },
     "tests/fork/campaign-browser.mjs": {
-      "sha256": "84dfe44b0497901d5efa59bf3894a3538007e570649411321cea3f4d521145dc",
-      "bytes": 35805,
+      "sha256": "21510749d6196771631d1f5a6ea6861f11ac19f25061e57c84be31d353abccdb",
+      "bytes": 35880,
       "executable": false
     },
     "tests/fork/campaign_browser_service.py": {
@@ -3377,8 +3377,8 @@
       "executable": false
     },
     "tests/fork/chapter-intro-browser.mjs": {
-      "sha256": "2b2fdbf122367f81619d798af1fd7b24e6e02bbd936d8f447472276f36104e0b",
-      "bytes": 8996,
+      "sha256": "169d358ad38d2b330c85ed3b555af6c9000308b27205741e09e0c94e577e27b0",
+      "bytes": 9022,
       "executable": false
     },
     "tests/fork/character-browser.mjs": {
@@ -3812,7 +3812,7 @@
       "executable": false
     },
     "tests/fork/test_grounding.py": {
-      "sha256": "bf52a3ba3912616d90f1c34af2fc6291bd8605d5e5fdc70c62d668361d34cbf6",
+      "sha256": "30bc8bba6f7679c47dd30dc72725512d64c439fa7217578c7d3ad4b3df73cac3",
       "bytes": 11259,
       "executable": false
     },
@@ -3867,8 +3867,8 @@
       "executable": false
     },
     "tests/fork/test_windows_installer.py": {
-      "sha256": "bbd622ba6fe961798eb6796b7747902b166c51244eda20941cb0e44aad31d876",
-      "bytes": 17180,
+      "sha256": "c168f686dd1aaa0d599801aafd90a2d7b79fc019b310fd52c0d42eceda5b2482",
+      "bytes": 18010,
       "executable": false
     },
     "tests/fork/upstream-sync-browser.mjs": {
@@ -4087,8 +4087,8 @@
       "executable": false
     },
     "tools/windows/install_windows.py": {
-      "sha256": "287005acc70b4a9dc5750a14a0bd06a62ad8d850083da79a9979dbaf25e8f709",
-      "bytes": 12132,
+      "sha256": "22d9c86372a13731a455948b1693c190c2b7c8d3b59df06a5aaf4dd1750622fa",
+      "bytes": 12335,
       "executable": false
     },
     "tools/windows/setup-notes.txt": {

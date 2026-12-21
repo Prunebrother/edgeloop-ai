@@ -140,13 +140,13 @@ async def test_deliberate_event_does_not_reinject_old_unsolicited_prose_but_pres
         config=AIConfig();mode='ollama'
         async def reply(self,summary,prompt,history):received.extend(history);return 'A fresh acknowledgement.'
     speech=ConversationService(o,lambda _:None,Adapter(),clock=c.mono,director=ObserverDirector(clock=c.mono))
-    speech.history.extend([{'role':'user','content':'My name is Sean.'},
-        {'role':'assistant','content':'Good morning, Sean.','trigger_origin':'real_user'},
+    speech.history.extend([{'role':'user','content':'My name is Alex.'},
+        {'role':'assistant','content':'Good morning, Alex.','trigger_origin':'real_user'},
         {'role':'assistant','content':'OLD UNSOLICITED OPERATIONAL STORY','trigger_origin':'system_event'}])
     o.report['experience']='headplay' # Fresh transition must still match the current selection.
     speech.enqueue('experience_changed',50,{'previous_experience':'classic','current_experience':'headplay','previous_goal':'tease','current_goal':'tease'})
     c.tick(2.1);speech.pump();await speech.task
-    assert any(m['content']=='My name is Sean.' for m in received)
+    assert any(m['content']=='My name is Alex.' for m in received)
     assert not any('OLD UNSOLICITED' in m['content'] for m in received)
     assert any('OLD UNSOLICITED' in m['content'] for m in speech.history)
     await speech.close()

@@ -351,6 +351,24 @@ def test_interrupted_cleanup_cannot_restore_half_deleted_backup(install_case, mo
     assert destination.with_name('v2.retired').is_dir()
 
 
+def test_pip_setup_failure_reaches_the_log(tmp_path, monkeypatch):
+    # GitHub issue #1: venv swallowed ensurepip's error, so the log never said why setup failed.
+    (tmp_path / 'release-inputs.json').write_text('{}')
+    calls, logged = [], []
+
+    def fake_run(args, **kwargs):
+        calls.append(args[1:3])
+        failing = args[1:3] == ['-m', 'ensurepip']
+        return installer.subprocess.CompletedProcess(args, int(failing), '', 'ensurepip: the real reason' if failing else '')
+
+    monkeypatch.setattr(installer.subprocess, 'run', fake_run)
+    monkeypatch.setattr(installer, 'say', logged.append)
+    with pytest.raises(installer.subprocess.CalledProcessError):
+        installer.prepare_python(tmp_path)
+    assert calls == [['-m', 'venv'], ['-m', 'ensurepip']]
+    assert 'ensurepip: the real reason' in logged
+
+
 def test_new_install_selects_default_model_and_keeps_existing_settings(tmp_path):
     root = tmp_path / 'v1'
     root.mkdir()

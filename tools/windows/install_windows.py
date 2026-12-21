@@ -157,8 +157,10 @@ def prepare_python(root):
             say((result.stdout + result.stderr).strip()[-4000:])
             result.check_returncode()
     extra = json.loads((root / 'release-inputs.json').read_text()).get('windows', {}).get('extra_requirements', [])
-    run(root / 'runtime/python/python.exe', '-m', 'venv', root / '.venv')
+    # venv hides why its own ensurepip step failed, so pip is installed as a separate step whose output reaches the log.
+    run(root / 'runtime/python/python.exe', '-m', 'venv', '--without-pip', root / '.venv')
     python = root / '.venv/Scripts/python.exe'
+    run(python, '-m', 'ensurepip', '--upgrade', '--default-pip')
     run(python, '-m', 'pip', 'install', '--no-index', '--find-links', root / 'wheelhouse', '-r', root / 'requirements.lock',
         'setuptools==84.2.1', 'wheel==0.48.0', *extra)
     run(python, '-m', 'pip', 'install', '--no-index', '--find-links', root / 'wheelhouse', '--no-build-isolation', '--no-deps', '-e', root)

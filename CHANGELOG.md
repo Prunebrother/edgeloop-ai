@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.12.0-rc3 — Windows setup errors, Chapter 1 intro, H5 fixes
+
+<!-- Published as Latest. Linux and Windows (Windows experimental). Same as v0.12.0-rc2 plus the changes below; no model changes (event deck revision 13). Rise of Helix story text is still Draft and its story art placeholder (validated with --test-build). -->
+
+- Windows setup: pip is now installed into the Python environment as its own step, so if it fails, `setup.log` shows the real error instead of only an exit status (issue #1). The setup notes point to the public release page.
+- Rise of Helix, Chapter 1 "Undercover": title, summary and a two-scene intro in which Seraphine welcomes you to Helix, replacing the placeholder text.
+- Final mission (Controlled Release): Iris no longer speaks proudly of Helix or her mother's work while she is getting you out, and companions no longer mention the "mission panel".
+- Cards can now be kept out of specific missions (`not_missions`) and out of the story once a saved flag is set (`not_flags`); Iris's proud-of-Helix card no longer plays after you finish the final mission either.
+
 ## v0.12.0-rc2 — Skip to Rise of Helix
 
 <!-- Published as Latest. Linux and Windows (Windows experimental). Same as v0.12.0-rc1 plus the change below; no model changes. Rise of Helix story text is still Draft and its story art placeholder (validated with --test-build). -->

@@ -37,9 +37,9 @@ def scoped_card(**rules):
 
 
 def test_unused_scope_fields_do_not_change_legacy_package_serialization():
-    fields = {'campaigns', 'missions', 'flags'}
+    fields = {'campaigns', 'missions', 'not_missions', 'flags', 'not_flags'}
     assert not fields.intersection(Eligibility().model_dump(mode='json'))
-    rules = {'campaigns': ['helix'], 'missions': ['helix/shared_mission'], 'flags': ['deal']}
+    rules = {'campaigns': ['helix'], 'missions': ['helix/shared_mission'], 'not_missions': ['second_mission'], 'flags': ['deal'], 'not_flags': ['reviewed']}
     saved = Eligibility(**rules).model_dump(mode='json')
     assert {key: saved[key] for key in fields} == rules
 
@@ -71,6 +71,26 @@ def test_qualified_mission_cards_cannot_leak_to_another_campaign(scope, expected
     assert drawn_with({'missions': ['helix/shared_mission']}, **scope) == expected
 
 
+@pytest.mark.parametrize('scope,expected', [
+    ({}, 'scoped'), ({'campaign': 'helix'}, 'scoped'),
+    ({'campaign': 'helix', 'mission': 'second_mission'}, 'scoped'),
+    ({'campaign': 'asterion', 'mission': 'shared_mission'}, 'scoped'),
+    ({'campaign': 'helix', 'mission': 'shared_mission'}, None),
+])
+def test_excluded_mission_hides_only_that_mission(scope, expected):
+    # Iris's proud-of-Helix card stays in Freeplay but not in H5, where she is getting RPU-001 out (2026-12-21).
+    assert drawn_with({'not_missions': ['helix/shared_mission']}, **scope) == expected
+
+
+def test_excluded_flag_hides_the_card_once_saved():
+    # A mission completed mid-session leaves the rest of that session in Freeplay scope; the saved route
+    # flag keeps Iris's proud-of-Helix card out after H5 (live check 2026-12-21).
+    assert drawn_with({'not_flags': ['deal']}) == 'scoped'
+    assert drawn_with({'not_flags': ['deal']}, flags=frozenset({'reviewed'})) == 'scoped'
+    assert drawn_with({'not_flags': ['deal']}, flags=frozenset({'deal'})) is None
+    assert drawn_with({'not_flags': ['deal']}, campaign='helix', mission='second_mission', flags=frozenset({'deal'})) is None
+
+
 def test_local_book_mission_ids_and_multiple_campaigns_are_supported():
     for campaign in ('helix', 'asterion'):
         assert drawn_with({'missions': ['shared_mission']}, campaign=campaign, mission='shared_mission') == 'scoped'
@@ -93,7 +113,7 @@ def test_flag_card_becomes_drawable_after_every_required_flag_is_set():
     deliver(target, play, 1)
 
 
-@pytest.mark.parametrize('field', ['campaigns', 'missions', 'flags'])
+@pytest.mark.parametrize('field', ['campaigns', 'missions', 'not_missions', 'flags', 'not_flags'])
 def test_empty_scope_lists_are_rejected_but_none_is_unrestricted(field):
     with pytest.raises(ValidationError, match=field):
         Eligibility(**{field: []})
@@ -106,6 +126,7 @@ def test_empty_scope_lists_are_rejected_but_none_is_unrestricted(field):
     ({'missions': ['missing']}, 'mission', 'missing'),
     ({'missions': ['missing/shared_mission']}, 'mission', 'missing/shared_mission'),
     ({'missions': ['helix/missing']}, 'mission', 'helix/missing'),
+    ({'not_missions': ['helix/missing']}, 'mission', 'helix/missing'),
 ])
 def test_loading_rejects_unknown_campaign_and_mission_ids(book, rules, kind, name):
     loaded, error = load_definition(definition(normal=[scoped_card(**rules)]).model_dump())

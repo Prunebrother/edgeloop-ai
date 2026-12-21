@@ -1,5 +1,5 @@
 {
-  "version": "v0.12.0-rc2",
+  "version": "v0.12.0-rc3",
   "platform": "linux-x86_64",
   "ollama": {
     "version": "0.40.13",

@@ -113,7 +113,7 @@ try{
         assert(await locked.getAttribute('aria-disabled')==='true'&&(await locked.getAttribute('disabled'))===null,'Locked card must be aria-disabled, not disabled');
         assert((await locked.textContent()).includes('Complete The Asterion Initiative to unlock.'),'Missing campaign lock reason');
         assert((await locked.locator('[data-state=locked]').textContent())==='Locked','Missing Locked badge');
-        assert((await locked.locator('[data-state=placeholder]').textContent())==='Placeholder','Missing campaign Placeholder badge');
+        assert(await locked.locator('[data-state=placeholder]').count()===0&&(await locked.textContent()).includes('Story draft'),'Helix card should read as Story draft since the Chapter 1 intro was written (2026-12-21)');
         await page.waitForFunction(()=>document.querySelector('[data-campaign=rise_of_helix] img')?.complete);
         await card.focus();await page.keyboard.press('ArrowDown');
         assert(await locked.evaluate(el=>el===document.activeElement),'Locked card unreachable with arrows');
@@ -317,7 +317,7 @@ try{
         await page.waitForFunction(()=>document.querySelector('#main-menu').dataset.view==='scene');
         await page.locator('#main-menu').getByRole('button',{name:'Skip',exact:true}).click();
         await page.waitForFunction(()=>document.querySelector('#main-menu').dataset.view==='missions');
-        assert((await page.locator('.board-hero h1').textContent())==='Chapter 1 (placeholder)','Helix chapter title');
+        assert((await page.locator('.board-hero h1').textContent())==='Undercover','Helix chapter title');
         const states=await page.locator('.mission-board .mission-card').evaluateAll(cs=>cs.map(c=>c.dataset.state));
         assert(JSON.stringify(states)===JSON.stringify(['available',...Array(4).fill('locked')]),'Helix states '+states);
         assert(await page.locator('.mission-board [data-state=placeholder]').count()===0,'No Helix mission should carry a Placeholder badge since H5 got real data (2026-11-24)');

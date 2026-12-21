@@ -48,7 +48,7 @@ try{
     // The fixture's sentinel misses every mission id, seeding all Asterion completions and rewards.
     const seed=await fetch(ai+'/fixture/campaign/progress',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({campaign:'asterion_initiative',mission:'__all__'})});assert(seed.ok,'Completion seed');
     await openHelix();await view('scene');
-    assert(await page.locator('.scene-text [data-state=placeholder]').count()===1,'Intro placeholder badge');
+    assert(await page.locator('.scene-text [data-state=placeholder]').count()===0,'Intro is Draft text, not placeholder (2026-12-21)');
     assert(await page.locator('.scene-position').textContent()==='1 / 2','Expected two-block intro');
     assert(await page.locator('#main-menu').getByRole('button',{name:'Next',exact:true}).evaluate(e=>e===document.activeElement),'Scene focus');
     await page.waitForFunction(()=>document.querySelector('.scene-art')?.naturalWidth>0);await shot('chapter-intro-first.png');

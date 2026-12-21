@@ -45,13 +45,13 @@ def test_shipped_definition_chain_companions_and_teaser():
     assert ('chapter_complete', 'undercover') in [(r.type, r.id) for r in campaign.missions[-1].rewards]
     assert not any(r.type == 'campaign_complete' for m in campaign.missions for r in m.rewards)
     narrative = book.narratives[HID]
-    # All five missions and the Chapter 1 close are Draft text; the chapter intro is still placeholder, so the campaign still reads as placeholder.
-    assert narrative.status == 'draft' and narrative.placeholder() and set(narrative.missions) == set(MISSIONS)
+    # All Helix text is Draft now, including the Chapter 1 intro (2026-12-21): nothing reads as placeholder.
+    assert narrative.status == 'draft' and not narrative.placeholder() and set(narrative.missions) == set(MISSIONS)
     assert all(b.status == 'placeholder' and all(line.startswith('PLACEHOLDER') for line in b.lines)
                for mid, m in narrative.missions.items() if mid not in REAL for b in m.blocks())
     assert all(b.status == 'draft' for mid in REAL for b in narrative.missions[mid].blocks())
     assert narrative.chapters['undercover'].status == 'draft' and narrative.chapters['undercover'].speaker == 'seraphine'
-    assert all(b.status == 'placeholder' for b in narrative.chapter_intros['undercover'])
+    assert [(b.status, b.speaker) for b in narrative.chapter_intros['undercover']] == [('draft', 'seraphine')] * 2
     catalog = json.loads((Path(__file__).resolve().parents[2] / 'src/assets/characters/manifest.json').read_text())
     # Iris graduated from placeholder on 2026-11-20 (approved art, persona and cards).
     assert 'status' not in catalog['characters']['iris']
@@ -76,7 +76,7 @@ def test_completed_asterion_opens_only_the_first_helix_mission_and_briefing(tmp_
     assert campaign['available'] and campaign['locked_reason'] is None
     assert campaign['requires'][0]['completed']
     assert [m['state'] for m in campaign['missions']] == ['available', *['locked'] * 4]
-    assert campaign['narrative_status'] == 'placeholder'
+    assert campaign['narrative_status'] == 'draft'
     assert all(m['narrative_status'] == 'placeholder' and not m['narrative_draft'] for m in campaign['missions'] if m['id'] not in REAL)
     assert all(m['narrative_draft'] for m in campaign['missions'] if m['id'] in REAL)
     assert campaign['chapters'][0]['available'] and campaign['chapters'][1]['teaser']

@@ -44,7 +44,7 @@ def test_locked_chapter_has_no_text_then_intro_plays_once_and_is_saved(tmp_path)
     assert ch['intro'] and not ch['intro_seen'] and not ch['close']
     text = svc.chapter_text(HID, 'undercover')
     assert text['type'] == 'chapter_text' and len(text['intro']) == 2 and text['close'] is None
-    assert text['narrative_status'] == 'placeholder'
+    assert text['narrative_status'] == 'draft'
     svc.intro_seen(HID, 'undercover'); svc.intro_seen(HID, 'undercover')  # idempotent
     saved = json.loads((tmp_path / PROGRESS_FILE).read_text())['campaigns'][HID]['intros_seen']
     assert list(saved) == ['undercover']

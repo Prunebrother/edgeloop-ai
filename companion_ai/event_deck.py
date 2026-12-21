@@ -101,10 +101,14 @@ class Eligibility(_Frozen):
     campaigns: list[str] | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
     # Book mission IDs, or <campaign>/<mission> to disambiguate IDs shared by campaigns.
     missions: list[str] | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
+    # Never while one of these missions is active (same ID forms); Freeplay and other missions are unaffected.
+    not_missions: list[str] | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
     # All keys must exist in the active campaign's saved flags (any value); without an
     # active mission, use the union of saved flag keys across all campaigns. No inherited
     # or unsaved attempt flags are included.
     flags: list[str] | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
+    # None of these keys may be in those same saved flags; e.g. a story beat that is over once its route is saved.
+    not_flags: list[str] | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
     # Orgasms the participant reported: this session, and across all recorded sessions with this companion.
     min_orgasms: int | None = Field(default=None, ge=0)
     max_orgasms: int | None = Field(default=None, ge=0)
@@ -345,7 +349,7 @@ def load_definition(raw):
     cards = [*definition.session_start, *definition.session_end, *definition.normal, *definition.arrival,
              *(card for sequence in definition.sequences for card in sequence.steps)]
     scoped = [card for card in cards if any(getattr(card.eligibility, key) is not None
-                                          for key in ('campaigns', 'missions', 'flags'))]
+                                          for key in ('campaigns', 'missions', 'not_missions', 'flags', 'not_flags'))]
     if scoped:
         from .campaign import Book  # only scoped decks need the Book; keeps the scheduler import-light
         book = Book.load()
@@ -355,11 +359,12 @@ def load_definition(raw):
         flags = {flag for campaign in book.campaigns for flag in campaign.own_flags()}
         for card in scoped:
             rule = card.eligibility
-            for kind, names, known in (('campaign', rule.campaigns, campaigns), ('mission', rule.missions, missions)):
+            for kind, names, known in (('campaign', rule.campaigns, campaigns), ('mission', rule.missions, missions),
+                                       ('mission', rule.not_missions, missions)):
                 for name in names or ():
                     if name not in known:
                         return None, f'Event deck card "{card.id}" names unknown {kind} "{name}"; deck unavailable.'
-            for flag in rule.flags or ():
+            for flag in (*(rule.flags or ()), *(rule.not_flags or ())):
                 if flag not in flags:
                     logger.warning('Event deck card "%s" names unknown campaign flag "%s"', card.id, flag)
     return definition, None
@@ -684,7 +689,10 @@ class EventDeck:
                 and (rule.campaigns is None or (context.mission is not None and context.campaign in rule.campaigns))
                 and (rule.missions is None or (context.campaign is not None and context.mission is not None
                      and (context.mission in rule.missions or f'{context.campaign}/{context.mission}' in rule.missions)))
+                and (rule.not_missions is None or context.mission is None
+                     or not (context.mission in rule.not_missions or f'{context.campaign}/{context.mission}' in rule.not_missions))
                 and (rule.flags is None or all(flag in context.flags for flag in rule.flags))
+                and (rule.not_flags is None or not any(flag in context.flags for flag in rule.not_flags))
                 and (rule.min_seconds is None or context.seconds >= rule.min_seconds)
                 and (rule.max_seconds is None or context.seconds <= rule.max_seconds)
                 and (rule.min_edges is None or context.edges >= rule.min_edges)

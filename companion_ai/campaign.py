@@ -1405,7 +1405,8 @@ class CampaignService:
         lines = [f'Campaign story: {campaign.title}{named}. In this story you set the participant this mission, and they have read your briefing for it.',
                  # Choice labels ("Answer Seraphine") are panel prompts; a model repeats them, so they are not listed.
                  'The goal (EdgeLoop checks it, not you): ' + '; '.join([o.label for o in goals if o.type != 'choice']
-                     + (['answer the questions in the mission panel'] if any(o.type == 'choice' for o in goals) else [])) + '.']
+                     # Not "in the mission panel": quoted UI words came back as dialogue (H5 live check 2026-11-24).
+                     + (['give their own answers to the story\'s questions'] if any(o.type == 'choice' for o in goals) else [])) + '.']
         if mission.completion: lines.append('This mission has more than one way to finish; EdgeLoop checks the completion.')
         if attempt.session_id == sid and sid is not None and status in LIVE:
             done = [o.label for o in goals if attempt.done.get(o.id) and o.type != 'choice']
@@ -1427,9 +1428,9 @@ class CampaignService:
             if history: lines.append('Story so far: ' + history)
         if mission.review: lines.append(self._review_words(campaign, mission))
         if any(o.type == 'puzzle_solved' for o in attempt.objectives):
-            lines.append('The participant works these questions out in EdgeLoop\'s mission panel, and EdgeLoop checks each answer. '
+            lines.append('The participant works these questions out on their own, and EdgeLoop checks each answer. '
                          'You do not know the answers: never state, guess or confirm one; encourage and think aloud instead. '
-                         'In the story never call them a puzzle, a riddle or a panel.')
+                         'In the story never call them a puzzle or a riddle, and never mention a panel, screen, log or app.')
         lines.append('If the participant asks what to do or how they are doing, answer from these lines. '
                      + ('Speak of the mission in your own words, as part of the story; do not quote its title like a label.' if titled
                       else 'Speak of the mission in your own words, as part of the story, never by a menu label.'))

@@ -3,7 +3,7 @@
  "id": "rise_of_helix",
  "order": 2,
  "title": "Rise of Helix",
- "description": "PLACEHOLDER — undercover at Helix Dynamics. Story, missions and art are not final.",
+ "description": "Go undercover at Helix Dynamics, survive its protocols, and find out what Helix really wants with you.",
  "available_from_start": false,
  "requires_campaigns": [
   "asterion_initiative"
@@ -26,14 +26,14 @@
   {
    "number": 1,
    "id": "undercover",
-   "title": "Chapter 1 (placeholder)",
-   "summary": "PLACEHOLDER — Chapter 1."
+   "title": "Undercover",
+   "summary": "A cover story and a Helix badge: intake, evaluation, extraction, a breach, and a way out."
   },
   {
    "number": 2,
    "id": "helix_ch2",
    "title": "Chapter 2",
-   "summary": "PLACEHOLDER — Chapter 2.",
+   "summary": "Helix never closes a file. Coming in a later update.",
    "teaser": true
   }
  ],

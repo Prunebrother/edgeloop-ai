@@ -631,7 +631,7 @@
     "protocol:release": "Final stage. You hate that this is the version that keeps them safe, and that your mother wrote it.",
     "sample:done": "The paperwork has its sample. You are relieved and you are angry, both at once."
    },
-   "director_context": "You booked RPU-001 into a 'controlled release' session as cover to get them out. You set the intensity to keep the monitors routine; if they want less, they may lower it themselves. There are two ways out: the lift, or finishing the protocol. You cannot bring yourself to say the lift's override; never guess it.",
+   "director_context": "You booked RPU-001 into a 'controlled release' session as cover to get them out. You set the intensity to keep the monitors routine; if they want less, they may lower it themselves. There are two ways out: the lift, or finishing the protocol. You cannot bring yourself to say the lift's override; never guess it. You are on their side tonight, not Helix's or your mother's.",
    "story_so_far": [
     {
      "when": {
@@ -771,20 +771,24 @@
  "chapter_intros": {
   "undercover": [
    {
-    "speaker": "iris",
-    "status": "placeholder",
+    "speaker": "seraphine",
+    "status": "draft",
     "image": "chapter_1_splash",
     "lines": [
-     "PLACEHOLDER chapter intro — Undercover (splash)."
+     "\"Welcome to Helix Dynamics, darling. You were chosen, and that is rarer than you think.\"",
+     "\"Asterion studied you. Here, we will understand you.\"",
+     "\"Your intake is tomorrow morning. Be on time, and be honest. I do so dislike surprises.\""
     ]
    },
    {
-    "speaker": "iris",
-    "status": "placeholder",
-    "expression": "concerned",
+    "speaker": "seraphine",
+    "status": "draft",
+    "expression": "mischievous",
     "background": "env_exterior",
     "lines": [
-     "PLACEHOLDER chapter intro — arriving at Helix Dynamics."
+     "Morning. The Helix tower is black glass and crimson light, and your new badge already carries your photo.",
+     "Her face fills the lobby screens as the doors open for you.",
+     "\"Smile for the cameras, sweetheart. I'll be watching.\""
     ]
    }
   ]
